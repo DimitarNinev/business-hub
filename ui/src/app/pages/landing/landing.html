@@ -1,0 +1,139 @@
+<div class="flex flex-column gap-8">
+    <section>
+        <div class="w-full pt-8">
+            <div class="w-10 flex m-auto align-items-center justify-content-center">
+                <div class="img-wrap w-full">
+                    <div class="image">
+                        <img src="office_mock.jpg" alt="office_mock" class="h-auto max-w-full">
+                    </div>
+                </div>
+
+                <div class="w-6 text-banner px-8 py-6 text-white-alpha-90">
+                    <h1 class="text-4xl font-bold">
+                        Най-големият пазар за онлайн покупка и продажба на бизнеси, недвижими имоти и идеи
+                    </h1>
+
+                    <p class="line-height-3 text-xl mb-6">
+                        Businesshub е дигитална екосистема за предприемачи, инвеститори, стартъпи и собственици на малък
+                        и
+                        среден бизнес от новата ера.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="w-full flex flex-column border-top-1 border-bottom-1 border-black-alpha-10 px-8 py-6 gap-7">
+            <div class="w-full text-center">
+                <h1 class="text-5xl font-bold text-800 mt-0">
+                    Всичко необходимо, за да направите оферта
+                </h1>
+            </div>
+
+            <div class="w-9 m-auto flex gap-8">
+                <div class="flex-1">
+                    <h1 class="text-4xl font-bold text-800 mt-0">
+                        Доверени обяви
+                    </h1>
+
+                    <p class="text-xl text-800">
+                        Споделете ни целите си и ние ще ви намерим подходящи стартиращи компании или ще филтрираме
+                        пазара,
+                        за да открием най-подходящия. Свържете се с основателите незабавно.
+                    </p>
+
+                    <div class="list-item mb-4 block relative pl-4">
+                        <p class="line-height-1 font-semibold m-0">Филтрирайте обявите по индустрия, цена, приходи,
+                            печалба
+                            и други</p>
+                    </div>
+
+                    <div class="list-item mb-4 block relative pl-4">
+                        <p class="line-height-1 font-semibold m-0">Получавайте незабавни известия за нови обяви,
+                            отговарящи
+                            на вашите критерии</p>
+                    </div>
+
+                    <div class="list-item mb-4 block relative pl-4">
+                        <p class="line-height-1 font-semibold m-0">Отключете финансиране за придобиване с SBA и други
+                            кредитори</p>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-column gap-3 pl-8">
+                    <div class="flex flex-1 flex-column gap-2">
+                        <label class="font-semibold">Какъв бизнес търсите?</label>
+                        <input pInputText />
+                    </div>
+
+                    <div class="flex flex-1 flex-column gap-2">
+                        <label class="font-semibold">Сектор</label>
+                        <p-select [options]="sector" optionLabel="name" />
+                    </div>
+
+                    <div class="flex flex-1 flex-column gap-2">
+                        <label class="font-semibold">Бюджет</label>
+                        <p-select [options]="budget" optionLabel="name" />
+                    </div>
+
+                    <div class="flex-1">
+                        <p-button type="submit" label="Търси" styleClass="w-full padding" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="bg-blue-100 w-11 m-auto b-round flex gap-8 p-7">
+            <div class="w-6">
+                <h1 class="text-4xl font-bold text-800">
+                    Имате разработен бизнес и искате да го продадете? Използвайте нашия безплатен алгоритъм, за да
+                    изчислите пазарната му стойност за 2 минути
+                </h1>
+
+                <div class="">
+                    <p-button label="Оцени бизнеса си" icon="pi pi-arrow-right" iconPos="right"
+                        styleClass="p-3 w-5 b-round" />
+                </div>
+            </div>
+
+            <div class="w-6 bg-white p-5 b-round flex justify-content-center align-items-center">
+                <svg viewBox="0 0 500 200" class="chart-svg">
+                    <defs>
+                        <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#302c5d" />
+                            <stop offset="50%" stop-color="#25224a" />
+                            <stop offset="100%" stop-color="#1e1b3d" />
+                        </linearGradient>
+
+                        <linearGradient id="area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#302c5d" stop-opacity="0.25" />
+                            <stop offset="100%" stop-color="#302c5d" stop-opacity="0.0" />
+                        </linearGradient>
+                    </defs>
+
+                    <path class="chart-area" d="M10,150 L100,120 L200,130 L300,80 L400,90 L490,40 L490,190 L10,190 Z" />
+
+                    <path class="moving-line" d="M10,150 L100,120 L200,130 L300,80 L400,90 L490,40" />
+
+                    <g class="chart-dots">
+                        <circle cx="10" cy="150" r="4" class="dot d1" />
+                        <circle cx="100" cy="120" r="4" class="dot d2" />
+                        <circle cx="200" cy="130" r="4" class="dot d3" />
+                        <circle cx="300" cy="80" r="4" class="dot d4" />
+                        <circle cx="400" cy="90" r="4" class="dot d5" />
+                        <circle cx="490" cy="40" r="4" class="dot d6" />
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="w-full p-7">
+
+        </div>
+    </section>
+</div>

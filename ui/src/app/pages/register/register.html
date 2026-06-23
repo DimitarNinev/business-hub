@@ -1,0 +1,67 @@
+<header>
+    <div class="flex justify-content-center border-bottom-1 border-black-alpha-40">
+        <h1 class="w-8">
+            <a [routerLink]="''" class="no-underline text-black-alpha-80">
+                Business<span class="text-primary-400">Hub.</span>
+            </a>
+        </h1>
+    </div>
+</header>
+
+<section>
+
+</section>
+<div class="register flex justify-content-center align-items-center flex-column w-full mt-8">
+    <div class="form flex flex-column gap-5 w-3 border-bottom-1 border-black-alpha-30">
+        <h2 class="text-black-alpha-80 my-1 text-center">Създайте акаунт</h2>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="flex flex-column gap-5">
+            <div class="flex flex-column gap-2">
+                <label class="font-semibold text-700 mandatory">Искам да се регистрирам като:</label>
+                <p-selectButton [options]="roleOptions" formControlName="role" optionLabel="label" optionValue="value"
+                    fluid></p-selectButton>
+            </div>
+
+            <p-floatlabel>
+                <input id="mail" pInputText formControlName="email" autocomplete="off" class="border-round-xl" fluid />
+                <label for="mail" class="mandatory">E-Mail</label>
+            </p-floatlabel>
+
+            <p-floatlabel>
+                <input id="username" pInputText formControlName="fullName" autocomplete="off" class="border-round-xl"
+                    fluid />
+                <label for="username" class="mandatory">Име и фамилия</label>
+            </p-floatlabel>
+
+            <p-floatlabel>
+                <p-password id="pass1" [toggleMask]="true" [feedback]="false" formControlName="password1"
+                    autocomplete="off" inputStyleClass="border-round-xl" fluid />
+                <label for="pass1" class="mandatory">Парола</label>
+            </p-floatlabel>
+
+            <p-floatlabel>
+                <p-password id="pass2" [toggleMask]="true" [feedback]="false" formControlName="password2"
+                    autocomplete="off" inputStyleClass="border-round-xl" fluid />
+                <label for="pass2" class="mandatory">Повтори парола</label>
+
+                @if (registerForm.get('password2')?.hasError('passwordMismatch') &&
+                registerForm.get('password2')?.touched)
+                {
+                <small class="text-red-500 font-medium mt-1">
+                    <i class="pi pi-exclamation-circle mr-1 text-xs"></i> Паролите не съвпадат!
+                </small>
+                }
+            </p-floatlabel>
+
+            <div class=" mb-6">
+                <p-button type="submit" label="Регистрация" styleClass="w-full border-round-3xl" [disabled]="registerForm.invalid" />
+            </div>
+        </form>
+    </div>
+
+    <div class="w-3 mt-3">
+        <span class="text-xs text-700">Вече имате акаунт?
+            <a [routerLink]="'/login'" class="text-sm font-semibold text-primary-500">Влезте тук</a>
+        </span>
+    </div>
+</div>

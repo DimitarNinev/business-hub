@@ -1,0 +1,61 @@
+@import url('https://googleapis.com');
+
+:root {
+  --p-primary-400: #302c5d !important;
+  --p-primary-500: #25224a !important;
+  --p-primary-600: #1e1b3d !important;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+.b-round, .p-button.b-round {
+  border-radius: 50px;
+  border-top-left-radius: 0;
+}
+
+.p-inputtext,
+.p-textarea,
+.p-password .p-inputtext,
+.p-select-label {
+  padding-block: 12px !important;
+}
+
+label.mandatory::after {
+  content: "*";
+  color: #ff5252;
+  margin-left: 2px;
+}
+
+.p-selectbutton-fluid .p-togglebutton {
+  background-color: transparent !important;
+  border-width: 1px 1px 1px 1px;
+  padding: 6px;
+
+  &:first-child {
+    border-start-start-radius: 12px !important;
+    border-end-start-radius: 12px !important;
+  }
+
+  &.p-togglebutton:last-child {
+    border-start-end-radius: 12px !important;
+    border-end-end-radius: 12px !important;
+  }
+
+  &.p-togglebutton-checked {
+    background-color: var(--p-primary-500) !important;
+
+    .p-togglebutton-content {
+      background: none;
+      color: #fff;
+    }
+  }
+}
+
+.p-button.padding {
+    padding: 11px;
+}

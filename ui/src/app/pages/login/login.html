@@ -1,0 +1,41 @@
+<header>
+    <div class="flex justify-content-center border-bottom-1 border-black-alpha-40">
+        <h1 class="w-8">
+            <a [routerLink]="''" class="no-underline text-black-alpha-80">
+                Business<span class="text-primary-400">Hub.</span>
+            </a>
+        </h1>
+    </div>
+</header>
+
+<section>
+
+</section>
+<div class="register flex justify-content-center align-items-center flex-column w-full mt-8">
+    <div class="form flex flex-column gap-5 w-3 border-bottom-1 border-black-alpha-30">
+        <h2 class="text-black-alpha-80 my-1 text-center">Добре дошли отново</h2>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-column gap-5">
+            <p-floatlabel>
+                <input id="mail" pInputText formControlName="email" autocomplete="off" class="border-round-xl" fluid />
+                <label for="mail" class="mandatory">E-Mail</label>
+            </p-floatlabel>
+
+            <p-floatlabel>
+                <p-password id="pass" formControlName="password" [toggleMask]="true" [feedback]="false"
+                    autocomplete="off" inputStyleClass="border-round-xl" fluid />
+                <label for="pass" class="mandatory">Парола</label>
+            </p-floatlabel>
+
+            <div class="mb-6">
+                <p-button type="submit" label="Влизане" styleClass="w-full border-round-3xl" [disabled]="loginForm.invalid"/>
+            </div>
+        </form>
+    </div>
+
+    <div class="w-3 mt-3">
+        <span class="text-xs text-700">Нямате акаунт?
+            <a [routerLink]="'/register'" class="text-sm font-semibold text-primary-500">Създайте тук</a>
+        </span>
+    </div>
+</div>

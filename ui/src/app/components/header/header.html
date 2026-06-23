@@ -1,0 +1,31 @@
+<div class="header sticky top-0 flex justify-content-between align-items-center px-8">
+    <div class="header-logo w-auto flex align-items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="40" height="40" viewBox="0,0,256,256">
+            <g fill="#302c5d" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt"
+                stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0"
+                font-family="none" font-weight="none" font-size="none" text-anchor="none"
+                style="mix-blend-mode: normal">
+                <g transform="scale(5.33333,5.33333)">
+                    <path d="M11,1v13l18,8l9,-6z"></path>
+                    <path d="M39,18v14l-28,15v-31l9,5l-8,24z"></path>
+                </g>
+            </g>
+        </svg>
+        
+        <h1 class="my-auto">Business<span class="text-primary-400">Hub.</span></h1>
+    </div>
+
+    <div class="header-menu w-9 flex align-items-center">
+        @for (item of items; track item.label) {
+        <a class="link text-xl flex-1 text-center py-5 no-underline text-black-alpha-90 font-semibold hover:surface-100"
+            [routerLink]="item.routerLink">{{ item.label }}</a>
+        }
+    </div>
+
+    <div class="card w-auto flex justify-content-end">
+        <p-menu #menu [model]="user" [popup]="true" />
+        <i (click)="menu.toggle($event)"
+            class="pi pi-user text-2xl p-2 cursor-pointer border-1 border-circle border-black-alpha-40">
+        </i>
+    </div>
+</div>

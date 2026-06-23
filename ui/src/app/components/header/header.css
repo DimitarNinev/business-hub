@@ -1,0 +1,6 @@
+.header {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #f1f5f9;
+    z-index: 10;
+}

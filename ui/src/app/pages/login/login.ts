@@ -1,16 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { AppModule } from '../../app.module';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-login',
   imports: [AppModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
+  providers: [MessageService]
 })
 export class LoginComponent {
+  private messageService = inject(MessageService);
   loginForm: FormGroup;
 
   constructor(
@@ -34,10 +37,16 @@ export class LoginComponent {
             localStorage.setItem('token', response.token);
             localStorage.setItem('user', JSON.stringify(response.user));
 
-            this.router.navigate(['/']);
+            setTimeout(() => {
+              this.router.navigate(['/']).then(() => {
+                window.location.reload();
+              });
+            }, 1000);
+
           },
           error: (err) => {
             console.error('Грешка при вход:', err.error.message);
+            this.messageService.add({ severity: 'error', summary: err.error.message, detail: '' });
           }
         });
     }

@@ -1,0 +1,14 @@
+<section class="w-full sm:w-9 mx-auto px-3 sm:px-0">
+    <h1 class="text-3xl text-primary-600 text-center">Често задавани въпроси</h1>
+
+    <p-accordion [value]="['0']">
+        @for (tab of tabs; track tab.q) {
+        <p-accordion-panel [value]="tab.v">
+            <p-accordion-header class="text-primary-600 gap-2">{{ tab.q }}</p-accordion-header>
+            <p-accordion-content>
+                <p class="m-0 text-primary-600 line-height-3">{{ tab.a }}</p>
+            </p-accordion-content>
+        </p-accordion-panel>
+        }
+    </p-accordion>
+</section>

@@ -21,11 +21,21 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/contact/contact').then(m => m.ContactComponent),
         title: 'Контакт с нас'
     },
-    // {
-    //     path: 'business-valuation',
-    //     loadComponent: () => import('./pages/business-valuation/business-valuation').then(m => m.BusinessValuationComponent),
-    //     title: 'Оценка на бизнес'
-    // },
+    {
+        path: 'business-valuation',
+        loadComponent: () => import('./pages/business-valuation/business-valuation').then(m => m.BusinessValuationComponent),
+        title: 'Оценка на бизнес'
+    },
+    {
+        path: 'business-list',
+        loadComponent: () => import('./pages/business-list/business-list').then(m => m.BusinessListComponent),
+        title: 'Оферти'
+    },
+    {
+        path: 'faq',
+        loadComponent: () => import('./components/faq/faq').then(m => m.FaqComponent),
+        title: 'Въпроси и отговори'
+    },
     // {
     //     path: 'add-business',
     //     loadComponent: () => import('./pages/add-business/add-business').then(m => m.AddBusinessComponent),

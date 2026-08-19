@@ -1,1 +1,49 @@
-<p>footer works!</p>
+<div class="footer bg-primary-600 w-full text-white-alpha-90 pt-7 pb-3 mt-6">
+    <div class="w-full sm:w-11 mx-auto px-4">
+        <div class="flex flex-column sm:flex-row sm:justify-content-between mb-5 pb-5 border-bottom-1 border-slate-800">
+            <div class="flex flex-column gap-3 mb-4 md:mb-0">
+                <div class="text-xl font-black tracking-tight select-none">
+                    <span class="">Business</span><span class="text-blue-500 font-bold lowercase">hub</span>.
+                </div>
+                <p class="text-sm line-height-3  max-w-20rem m-0">
+                    Първата специализирана екосистема в България за сигурна, анонимна и софтуерно проверена
+                    покупко-продажба на работещи бизнеси.
+                </p>
+            </div>
+
+            <div class="flex flex-column gap-2 mb-4 md:mb-0">
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-2 mt-0">Платформа</h4>
+                <a class="no-underline text-sm text-white-alpha-90">Всички обяви</a>
+                <a class="no-underline text-sm text-white-alpha-90" [routerLink]="'./business-valuation'">Оценка на
+                    бизнес</a>
+                <a class="no-underline text-sm text-white-alpha-90">Дигитално NDA</a>
+                <a class="no-underline text-sm text-blue-400 font-semibold">Продай бизнес</a>
+            </div>
+
+            <div class="flex flex-column gap-2 mb-4 md:mb-0">
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-2 mt-0">Компания</h4>
+                <a class="no-underline text-sm text-white-alpha-90">За нас</a>
+                <a class="no-underline text-sm text-white-alpha-90" [routerLink]="'./faq'">Често задавани</a>
+                <a class="no-underline text-sm text-white-alpha-90" [routerLink]="'./contact'">Контакти</a>
+                <a class="no-underline text-sm text-white-alpha-90">Блог</a>
+            </div>
+
+            <div class="flex flex-column gap-2">
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-2 mt-0">Правна информация</h4>
+                <a class="no-underline text-sm text-white-alpha-90">Общи условия за ползване</a>
+                <a class="no-underline text-sm text-white-alpha-90">Политика за поверителност</a>
+                <a class="no-underline text-sm text-white-alpha-90">Защита на личните данни (GDPR)</a>
+            </div>
+        </div>
+
+        <div class="flex flex-column sm:flex-row justify-content-between align-items-center gap-3 text-xs">
+            <div class="text-center sm:text-left">
+                &copy; 2026 Businesshub. Всички права запазени.
+            </div>
+            <div class="text-center sm:text-right sm:w-5 line-height-3">
+                Декларация: Данните, генерирани чрез инструмента за оценка, са ориентировъчни. Платформата не носи
+                отговорност за сключени сделки или индивидуални инвестиционни решения.
+            </div>
+        </div>
+    </div>
+</div>

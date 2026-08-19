@@ -1,33 +1,20 @@
-<header>
-    <div class="flex justify-content-center border-bottom-1 border-black-alpha-40">
-        <h1 class="w-8">
-            <a [routerLink]="''" class="no-underline text-black-alpha-80">
-                Business<span class="text-primary-400">Hub.</span>
-            </a>
-            <span class="text-white-alpha-60 ml-2">Help Center</span>
-        </h1>
-    </div>
-</header>
-
 <section>
-    <div class="register flex justify-content-center align-items-center flex-column w-full mt-8">
-        <div class="form flex flex-column gap-5 w-4">
+    <div class="register flex justify-content-center align-items-center flex-column w-full mt-6 p-4 sm:p-0">
+        <div class="form flex flex-column gap-5 w-full sm:w-4">
             <h2 class="text-black-alpha-80 my-1 text-center">Изпратете запитване</h2>
 
             <p-floatlabel>
-                <input id="mail" pInputText [(ngModel)]="mail" autocomplete="off" class="border-round-xl" fluid />
+                <input id="mail" pInputText [(ngModel)]="mail" autocomplete="off" fluid />
                 <label for="mail" class="mandatory">Вашият E-Mail</label>
             </p-floatlabel>
 
             <p-floatlabel>
-                <p-inputnumber inputId="phone" [(ngModel)]="phone" [useGrouping]="false" class="border-round-xl"
-                    fluid />
+                <p-inputnumber inputId="phone" [(ngModel)]="phone" [useGrouping]="false" fluid />
                 <label for="phone" class="mandatory">Телефон за връзка</label>
             </p-floatlabel>
 
             <p-floatlabel>
-                <textarea rows="7" pTextarea [(ngModel)]="description" class="border-round-xl"
-                    style="resize: none" [autoResize]="true" fluid></textarea>
+                <textarea rows="7" pTextarea [(ngModel)]="description" style="resize: none" [autoResize]="true" fluid></textarea>
                 <label for="description" class="mandatory">Описание</label>
             </p-floatlabel>
 

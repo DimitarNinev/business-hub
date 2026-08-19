@@ -1,5 +1,7 @@
-@if (!checkRoute) {
 <app-header></app-header>
-}
 
-<router-outlet></router-outlet>
+<div class="h-full flex flex-column justify-content-between mt-8">
+    <router-outlet></router-outlet>
+
+    <app-footer></app-footer>
+</div>

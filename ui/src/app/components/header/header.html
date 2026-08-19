@@ -1,31 +1,64 @@
-<div class="header sticky top-0 flex justify-content-between align-items-center px-8">
-    <div class="header-logo w-auto flex align-items-center">
-        <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="40" height="40" viewBox="0,0,256,256">
-            <g fill="#302c5d" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt"
-                stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0"
-                font-family="none" font-weight="none" font-size="none" text-anchor="none"
-                style="mix-blend-mode: normal">
-                <g transform="scale(5.33333,5.33333)">
-                    <path d="M11,1v13l18,8l9,-6z"></path>
-                    <path d="M39,18v14l-28,15v-31l9,5l-8,24z"></path>
-                </g>
-            </g>
-        </svg>
-        
-        <h1 class="my-auto">Business<span class="text-primary-400">Hub.</span></h1>
-    </div>
+<p-toast />
+<div
+    class="header w-full fixed top-0 flex flex-column sm:flex-row justify-content-between align-items-center sm:px-8 sm:py-0">
+    @if (!isLoggedIn() && isMobile()) {
+    <div class="top-mob w-full flex justify-content-end gap-3 p-2 bg-gray-100">
+        <a class="no-underline text-black-alpha-90" [routerLink]="'/register'">Регистрация</a>
 
-    <div class="header-menu w-9 flex align-items-center">
-        @for (item of items; track item.label) {
-        <a class="link text-xl flex-1 text-center py-5 no-underline text-black-alpha-90 font-semibold hover:surface-100"
-            [routerLink]="item.routerLink">{{ item.label }}</a>
+        <a class="no-underline text-black-alpha-90" [routerLink]="'/login'">Вход</a>
+    </div>
+    }
+
+    @if (isLoggedIn() && isMobile()) {
+    <div class="top-mob w-full flex justify-content-end p-2 bg-gray-100">
+        <p-menu #menu [model]="userMenu" [popup]="true" />
+        <span class="px-2 font-semibold text-black-alpha-90" (click)="menu.toggle($event)">{{userName || 'User'}}
+            <i class="pi pi-angle-down"></i>
+        </span>
+    </div>
+    }
+
+    <div class="header-logo w-full sm:w-auto flex justify-content-between p-2 sm:p-0">
+        <a [routerLink]="''" class="flex align-items-center no-underline text-black-alpha-80">
+            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="40" height="40" viewBox="0,0,256,256">
+                <g fill="#302c5d" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt"
+                    stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0"
+                    font-family="none" font-weight="none" font-size="none" text-anchor="none"
+                    style="mix-blend-mode: normal">
+                    <g transform="scale(5.33333,5.33333)">
+                        <path d="M11,1v13l18,8l9,-6z"></path>
+                        <path d="M39,18v14l-28,15v-31l9,5l-8,24z"></path>
+                    </g>
+                </g>
+            </svg>
+
+            <h1 class="my-auto text-2xl sm:text-4xl">Business<span class="text-primary-400">Hub.</span></h1>
+        </a>
+
+        @if (isMobile()) {
+        <div class="px-2">
+            <i class="pi pi-bars text-2xl p-2 border-1 border-circle border-black-alpha-40" (click)="toggleMenu()"></i>
+        </div>
         }
     </div>
 
-    <div class="card w-auto flex justify-content-end">
-        <p-menu #menu [model]="user" [popup]="true" />
-        <i (click)="menu.toggle($event)"
-            class="pi pi-user text-2xl p-2 cursor-pointer border-1 border-circle border-black-alpha-40">
-        </i>
+    @if (isOpen()) {
+    <div class="header-menu w-9 flex align-items-center" [class.mobile]="isMobile()">
+        @for (item of items; track item.label) {
+        <a class="link cursor-pointer text-xl flex-1 text-center py-5 no-underline font-semibold"
+            (click)="navigate(item.routerLink)" [class.active]="router.isActive(item.routerLink, true)">
+            <span [class]="!isLoggedIn() && !isMobile() && item.label === 'Вход' ? 'text-blue-600' : 'text-black-alpha-90'">{{
+                item.label }}</span>
+        </a>
+        }
     </div>
+    }
+
+    @if (isLoggedIn() && !isMobile()) {
+    <div class="card w-auto flex justify-content-end align-items-center cursor-pointer" (click)="menu.toggle($event)">
+        <p-menu #menu [model]="userMenu" [popup]="true" />
+        <i class="pi pi-user text-2xl p-2 border-1 border-circle border-black-alpha-40"></i>
+        <span class="ml-2">{{userName || 'User'}}</span>
+    </div>
+    }
 </div>

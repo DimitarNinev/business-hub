@@ -1,0 +1,90 @@
+<section>
+    <div class="w-full flex flex-column gap-2 sm:gap-5 p-3 sm:p-0">
+        <div class="w-full sm:text-center">
+            <h1 class="text-2xl sm:text-4xl font-bold text-800">Оценете стойността на вашия бизнес</h1>
+        </div>
+
+        <div class="w-full sm:w-9 sm:m-auto flex gap-8">
+            <div class="flex-1 flex flex-column gap-3">
+                <form [formGroup]="valuationForm" (ngSubmit)="onSubmit()"
+                    class="flex flex-column gap-3 sm:gap-5 text-primary-600">
+                    <div class="flex flex-1 flex-column gap-2">
+                        <h3>Какъв тип бизнес оценявате?</h3>
+
+                        <div class="">
+                            <p-selectButton [options]="type" optionLabel="label" optionValue="value" fluid
+                                formControlName="type" (onOptionClick)="onTypeChange($event.option)"></p-selectButton>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 sm:gap-8 flex-column sm:flex-row">
+                        <div class="flex-1">
+                            <h3>Финансови показатели</h3>
+
+                            <div class="flex flex-1 flex-column gap-2">
+                                <label class="font-semibold">Годишен оборот</label>
+                                <p-inputnumber formControlName="revenue" mode="currency" currency="EUR"
+                                    inputStyleClass="border-round-xl" />
+                            </div>
+
+                            <div class="flex flex-1 flex-column gap-2">
+                                <label class="font-semibold">Годишна печалба</label>
+                                <p-inputnumber formControlName="profit" mode="currency" currency="EUR"
+                                    inputStyleClass="border-round-xl" />
+                            </div>
+
+                            <div class="flex flex-1 flex-column gap-2">
+                                <label class="font-semibold">Брой служители</label>
+                                <p-inputnumber formControlName="employees" inputStyleClass="border-round-xl" />
+                            </div>
+                        </div>
+
+                        <div class="flex-1">
+                            <h3>Пазар</h3>
+
+                            <div class="flex flex-1 flex-column gap-2">
+                                <label class="font-semibold">Град</label>
+                                <p-select formControlName="city" [options]="city" optionLabel="label"
+                                    styleClass="border-round-xl" />
+                            </div>
+
+                            <div class="flex flex-1 flex-column gap-2">
+                                <label class="font-semibold">Години на пазара</label>
+                                <p-inputnumber formControlName="yearsInMarket" inputStyleClass="border-round-xl" />
+                            </div>
+
+                            <div class="w-full sm:w-6 ml-auto mt-3 sm:mt-5">
+                                <p-button type="submit" label="Оценка" styleClass="w-full border-round-3xl"
+                                    [disabled]="valuationForm.invalid" />
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (showResult()) {
+                    <div
+                        class="p-4 bg-primary-100 border-round-xl border-1 border-black-alpha-10 flex flex-column md:flex-row align-items-center justify-content-between gap-3 shadow-1 animate-fadein">
+                        <div class="flex align-items-center gap-3 flex-column sm:flex-row">
+                            <i class="pi pi-verified text-4xl"></i>
+                            <div>
+                                <h4 class="m-0 font-bold text-lg">Оценката е готова</h4>
+                                <p class="m-0 text-md mt-1">
+                                    Изчислено на база сходни реални сделки в сектор
+                                    <span class="font-semibold">"{{ selected }}"</span>.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center md:text-right">
+                            <div class="text-xs uppercase font-semibold tracking-wider">
+                                Ориентировъчна стойност
+                            </div>
+                            <div class="text-2xl font-black mt-1">
+                                {{ calculatedValue | currency:'EUR':'symbol':'1.0-0' }}
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

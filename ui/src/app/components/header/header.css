@@ -3,4 +3,49 @@
     backdrop-filter: blur(10px);
     border-bottom: 1px solid #f1f5f9;
     z-index: 10;
+
+    .link {
+
+        &.active {
+            border-bottom: 1px solid var(--p-primary-600);
+        }
+
+        &:hover {
+            background-color: var(--p-surface-100);
+        }
+
+        &:after {
+            display: block;
+            content: '';
+            position: relative;
+            bottom: -33px;
+            border-bottom: solid 2px var(--p-primary-600);
+            transform: scaleX(0);
+            transition: transform 250ms ease-in-out;
+        }
+
+        &:hover:after {
+            transform: scaleX(1);
+        }
+    }
+
+    .mobile {
+        flex-direction: column;
+
+        .link {
+            padding: 10px 0 !important;
+
+            &.active {
+                border: none;
+            }
+
+            &:hover {
+                background-color: transparent !important;
+            }
+
+            &:after {
+                display: none;
+            }
+        }
+    }
 }

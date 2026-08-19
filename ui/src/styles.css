@@ -4,6 +4,8 @@
   --p-primary-400: #302c5d !important;
   --p-primary-500: #25224a !important;
   --p-primary-600: #1e1b3d !important;
+
+  --p-border-radius-md: 12px !important
 }
 
 body {
@@ -11,18 +13,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
+  height: 100vh;
 }
 
-.b-round, .p-button.b-round {
+.b-round,
+.p-button.b-round {
   border-radius: 50px;
   border-top-left-radius: 0;
-}
-
-.p-inputtext,
-.p-textarea,
-.p-password .p-inputtext,
-.p-select-label {
-  padding-block: 12px !important;
 }
 
 label.mandatory::after {
@@ -32,6 +29,7 @@ label.mandatory::after {
 }
 
 .p-selectbutton-fluid .p-togglebutton {
+  border-color: #cbd5e1;
   background-color: transparent !important;
   border-width: 1px 1px 1px 1px;
   padding: 6px;
@@ -48,6 +46,7 @@ label.mandatory::after {
 
   &.p-togglebutton-checked {
     background-color: var(--p-primary-500) !important;
+    border: 1px solid var(--p-primary-500);
 
     .p-togglebutton-content {
       background: none;
@@ -57,5 +56,43 @@ label.mandatory::after {
 }
 
 .p-button.padding {
-    padding: 11px;
+  padding: 11px;
+}
+
+.filters .p-floatlabel:has(input:focus) label {
+  font-size: 20px !important;
+  top: -28px !important;
+}
+
+.p-slider-handle::before,
+.p-slider-range {
+  background: var(--p-primary-600) !important;
+}
+
+.p-autocomplete-dropdown {
+  padding-left: 24px;
+  padding-right: 24px;
+  border-color: var(--p-primary-600) !important;
+}
+
+.p-autocomplete-dropdown,
+.p-autocomplete-option:not(.p-autocomplete-option-selected):not(.p-disabled).p-focus,
+.p-autocomplete-option-selected.p-focus,
+.p-autocomplete-option-selected {
+  background: var(--p-primary-600) !important;
+  color: #fff !important;
+}
+
+.p-floatlabel:has(input:focus) label,
+.p-floatlabel:has(input:-webkit-autofill) label,
+.p-floatlabel:has(textarea:focus) label,
+.p-floatlabel:has(.p-inputwrapper-focus) label {
+  font-size: 16px !important;
+}
+
+@media screen and (max-width: 576px) {
+  .b-round {
+    border-radius: 30px;
+    border-top-left-radius: 0;
+  }
 }

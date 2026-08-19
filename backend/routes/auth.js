@@ -26,7 +26,7 @@ router.post('/register', async (req, res) => {
     });
 
     await newUser.save();
-    res.status(201).json({ success: true, message: 'Регистрацията е успешна!' });
+    res.status(201).json({ success: true, message: 'Регистрацията е успешна!', body: 'Вашият профил е създаден.' });
 
   } catch (error) {
     console.error(error);

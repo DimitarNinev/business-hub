@@ -1,16 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { AppModule } from '../../app.module';
 import { AbstractControl, ValidationErrors, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-register',
   imports: [AppModule],
   templateUrl: './register.html',
   styleUrl: './register.css',
+  providers: [MessageService]
 })
 export class RegisterComponent {
+  private messageService = inject(MessageService);
   registerForm: FormGroup;
 
   roleOptions = [
@@ -51,20 +54,20 @@ export class RegisterComponent {
     if (this.registerForm.valid) {
       const { fullName, email, password1, role } = this.registerForm.value;
 
-      // Обектът, който Node.js очаква
       const registerData = { fullName, email, password: password1, role };
 
-      // Изпращане на POST заявка към бекенда
       this.http.post('http://localhost:5000/api/auth/register', registerData)
         .subscribe({
           next: (response: any) => {
             console.log('Бекендът отговори:', response);
-            // При успешна регистрация, пренасочваме потребителя към вход
-            this.router.navigate(['/login']);
+
+            this.messageService.add({ severity: 'success', summary: response.message, detail: response.body });
+            
+            setTimeout(() => this.router.navigate(['/login']), 3500);
           },
           error: (err) => {
             console.error('Грешка от бекенда:', err.error.message);
-            // Тук по-късно можем да покажем PrimeNG съобщение за грешка на екрана
+            this.messageService.add({ severity: 'error', summary: err.error.message, detail: '' });
           }
         });
     }

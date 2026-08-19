@@ -3,7 +3,8 @@ import mongoose from 'mongoose';
 import cors from 'cors';
 import 'dotenv/config';
 
-import authRoutes from './routes/auth.js'; 
+import authRoutes from './routes/auth.js';
+import listingRoutes from './routes/listings.js';
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.use(cors({
 }));
 
 app.use('/api/auth', authRoutes);
+app.use('/api/listings', listingRoutes);
 
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('✅ Успешно свързване с MongoDB (ESM)!'))

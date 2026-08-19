@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { AppModule } from '../../app.module';
 
 @Component({
@@ -7,6 +7,4 @@ import { AppModule } from '../../app.module';
   templateUrl: './footer.html',
   styleUrl: './footer.css',
 })
-export class FooterComponent {
-
-}
+export class FooterComponent {}
